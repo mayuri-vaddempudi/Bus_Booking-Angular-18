@@ -7,8 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class MasterService {
 
-  apiURl: string = 'https://projectapi.gerasim.in/api/BusBooking/';
-
+  apiURl: string = '/api/BusBooking/';
 
   constructor(private http: HttpClient) { }
 
@@ -21,23 +20,23 @@ export class MasterService {
   }
 
   getScehduelById(id: number) {
-    return this.http.get<any[]>(this.apiURl + "GetBusScheduleById?id="+id)
-    
+    return this.http.get<any[]>(this.apiURl + "GetBusScheduleById?id=" + id)
+
   }
 
   getBookedSeats(id: number) {
-    return this.http.get<any[]>(this.apiURl + "getBookedSeats?shceduleId="+id)
-    
+    return this.http.get<any[]>(this.apiURl + "getBookedSeats?shceduleId=" + id)
+
   }
 
   onRegisterUser(obj: any) {
     return this.http.post<any[]>(this.apiURl + "AddNewUser", obj)
-    
+
   }
-  
+
   onBooking(obj: any) {
     return this.http.post<any[]>(this.apiURl + "PostBusBooking", obj)
-    
+
   }
 
 

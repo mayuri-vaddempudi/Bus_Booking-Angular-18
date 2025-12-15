@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+/*import { Component, inject, OnInit } from '@angular/core';
 import { MasterService } from '../../service/master.service';
 import { Observable } from 'rxjs';
 import { AsyncPipe, DatePipe } from '@angular/common';
@@ -44,4 +44,50 @@ export class SearchComponent implements OnInit{
   }
 
 
+}*/
+
+import { Component, inject, OnInit } from '@angular/core';
+import { MasterService } from '../../service/master.service';
+import { Observable } from 'rxjs';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-search',
+  standalone: true,
+  imports: [CommonModule, FormsModule, DatePipe, RouterLink],
+  templateUrl: './search.component.html',
+  styleUrls: ['./search.component.css']
+})
+export class SearchComponent implements OnInit {
+
+  locations$: Observable<any[]> = new Observable<any[]>();
+  masterSrv = inject(MasterService);
+  busList: any[] = [];
+
+  serachObj: any = {
+    fromLocation: '',
+    toLocation: '',
+    travelDate: ''
+  };
+
+  ngOnInit(): void {
+    this.getAllLocations();
+  }
+
+  getAllLocations() {
+    this.locations$ = this.masterSrv.getLocations();
+  }
+
+  onSearch() {
+    const { fromLocation, toLocation, travelDate } = this.serachObj;
+    this.masterSrv.serachBus(fromLocation, toLocation, travelDate).subscribe((res: any) => {
+      this.busList = res;
+      if (this.busList.length === 0) {
+        alert("Please Use Swagger to add Travels Schedule for this Location on this date.");
+      }
+    });
+  }
 }
+
